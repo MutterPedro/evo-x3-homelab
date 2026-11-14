@@ -301,6 +301,8 @@ install_user() {
   render "$REPO_DIR/config/grafana/provisioning/datasources/prometheus.yaml" \
          "$EVO_CONFIG_DIR/grafana/provisioning/datasources/prometheus.yaml"
   ok "rendered into $EVO_CONFIG_DIR"
+  # opencode: global agent rules (repo-managed; opencode.json stays yours, see docs/12)
+  install -Dm644 "$REPO_DIR/config/opencode/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
 
   step "Tools"
   install_brew_tools

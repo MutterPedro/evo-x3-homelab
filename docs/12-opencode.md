@@ -17,6 +17,12 @@ echo 'export EVO_API_KEY="$(sed -n "s/^LLAMA_SWAP_KEY=//p" ~/.config/evo/secrets
 
 From another machine, change `baseURL` to `http://evo-x3.local:8080/v1` (or `http://evo-x3:8080/v1` over Tailscale).
 
+## Global agent rules (`AGENTS.md`)
+
+`./install.sh user` copies `config/opencode/AGENTS.md` to `~/.config/opencode/AGENTS.md`; opencode loads it in every session. It tells the agent to keep context small (read ranges, cap output, search before reading, keep a `NOTES.md`), to prefer standard tools (`rg`, `fd`, `jq`, `git diff --stat`, linters) over writing code, to make minimal edits, and to ask before anything risky. Edit the file in the repo, not in `~/.config`, because the installer overwrites it. `opencode.json` is not overwritten (it is yours).
+
+The agent needs `EVO_API_KEY` in the environment of the opencode **background service**, which keeps the environment of the shell that started it: after changing it, run `opencode service restart` from a fresh shell.
+
 ## What the config says
 
 - `providers.llama`: an OpenAI-compatible provider pointing at llama-swap on `:8080`; `apiKey` is read from `$EVO_API_KEY`.
