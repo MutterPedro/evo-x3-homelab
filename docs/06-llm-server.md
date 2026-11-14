@@ -125,6 +125,6 @@ Good sources for what's new: Unsloth's Hugging Face page, [local-llm-benchmarks.
 
 - **The API key protects everything on :8080** (API, llama-swap UI, ComfyUI). Never expose :8080 directly to the internet. Use Tailscale ([08-remote-access](08-remote-access.md)).
 - Open WebUI has its own accounts. New sign-ups are *pending* until an admin approves them.
-- Rotate the API key: edit `LLAMA_SWAP_KEY` in `~/.config/evo/secrets.env`, then `./install.sh user && systemctl --user restart llama-swap open-webui`. Old clients must be updated. Because Open WebUI keeps its connection settings in its database, also update the key in *Admin → Settings → Connections*.
+- Rotate the API key: `evo secret rotate-api-key` (writes a new `LLAMA_SWAP_KEY`, re-renders the configs and restarts the services). Then update the clients by hand: Open WebUI keeps its connection in its database (*Admin → Settings → Connections*), and `EVO_API_KEY` in your shell and any tool configs.
 
 ➡ Next: [07-gaming](07-gaming.md)

@@ -9,7 +9,7 @@
 #   evo bench <model>              Quick tokens/s measurement through the API
 #   evo bench --all                Same prompt on every model; fills Grafana's comparison charts
 #   evo backup init|run|list       Encrypted backups to Google Drive (restic)
-#   evo secret api-key|grafana     Print a generated secret
+#   evo secret api-key|grafana|restic|rotate-api-key   Print a secret / rotate the API key
 #   evo logs [service]             Follow logs (default: llama-swap)
 #   evo update                     Update repo, configs, images, llama-swap
 #   evo doctor                     Check the whole setup and explain problems
@@ -305,7 +305,16 @@ cmd_secret() {
     api-key) echo "$LLAMA_SWAP_KEY" ;;
     grafana) echo "$GRAFANA_ADMIN_PASSWORD" ;;
     restic)  echo "$RESTIC_PASSWORD" ;;
-    *) die "usage: evo secret api-key|grafana|restic" ;;
+    rotate-api-key)
+      local f="$EVO_CONFIG_DIR/secrets.env" new tmp
+      new="sk-evo-$(head -c 48 /dev/urandom | base64 | tr -d '/+=\n' | cut -c1-40)"
+      tmp="$(mktemp "$f.XXXXXX")"; chmod 600 "$tmp"
+      grep -v '^LLAMA_SWAP_KEY=' "$f" >"$tmp"; echo "LLAMA_SWAP_KEY=$new" >>"$tmp"
+      mv "$tmp" "$f"
+      "$REPO_DIR/install.sh" user >/dev/null
+      echo "API key rotated; services restarted. Print it with: evo secret api-key"
+      echo "Still to do by hand: Open WebUI (Admin -> Settings -> Connections), EVO_API_KEY in ~/.zshrc, any client config." ;;
+    *) die "usage: evo secret api-key|grafana|restic|rotate-api-key" ;;
   esac
 }
 

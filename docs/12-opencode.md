@@ -5,12 +5,12 @@
 ## Setup
 
 1. Install opencode (see its site; it is not part of `./install.sh`).
-2. Copy the provider config and export the API key (it stays out of the file, so the file is safe to share):
+2. Copy the provider config and export the API key (it stays out of the file, so the file is safe to share; the line below reads the key from the secrets file, so it survives `evo secret rotate-api-key`):
 
 ```bash
 mkdir -p ~/.config/opencode
 cp config/opencode/opencode.json ~/.config/opencode/opencode.json
-echo "export EVO_API_KEY=$(evo secret api-key)" >> ~/.zshrc     # or ~/.bashrc
+echo 'export EVO_API_KEY="$(sed -n "s/^LLAMA_SWAP_KEY=//p" ~/.config/evo/secrets.env)"' >> ~/.zshrc   # or ~/.bashrc
 ```
 
 3. Start `opencode` and pick **Local (llama-swap)** → a model. `qwen3.6-35b-a3b` is the quick coder, `qwen3.8-flash-next` the best one.
