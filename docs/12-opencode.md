@@ -23,6 +23,19 @@ From another machine, change `baseURL` to `http://evo-x3.local:8080/v1` (or `htt
 
 The agent needs `EVO_API_KEY` in the environment of the opencode **background service**, which keeps the environment of the shell that started it: after changing it, run `opencode service restart` from a fresh shell.
 
+## Context settings (`opencode.json`)
+
+| Setting | Value | Why |
+|---|---|---|
+| `tool_output.max_lines` / `max_bytes` | 400 / 16384 | The default (2000 lines, 50 KB, about 13K tokens) would fill a third of a 32K window in one call. Truncated output is saved to disk, so the agent can read a slice. |
+| `compaction.buffer` | `"15%"` | Share of the window kept free before automatic compaction starts, so the summary request still fits. Tune after watching real sessions. |
+| `compaction.keep.tokens` | 12000 | Recent context kept verbatim after compaction. |
+| `warming` | `false` | It sends background requests to keep the prompt cache alive, which would burn GPU time and could wake models. |
+
+Helper models: opencode lets the hidden `title`, `summary` and `compaction` agents and the `explore` sub-agent use their own `model`, but llama-swap cannot keep any other model loaded beside Flash-Next (about 104 GiB), so every such request would unload and reload it. Leave them on the main model while Flash-Next is the main model.
+
+Plugins: no "session idle" event is documented; hooks exist for `session.context`, `session.compaction`, `tool.execute.before/after` and `permission.evaluate`. Skills are read from `~/.config/opencode/skills`, `~/.claude/skills` and `~/.agents/skills`.
+
 ## What the config says
 
 - `providers.llama`: an OpenAI-compatible provider pointing at llama-swap on `:8080`; `apiKey` is read from `$EVO_API_KEY`.

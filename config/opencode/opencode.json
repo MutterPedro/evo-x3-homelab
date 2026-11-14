@@ -81,5 +81,17 @@
         }
       }
     }
-  }
+  },
+  "tool_output": {
+    "max_lines": 400,
+    "max_bytes": 16384
+  },
+  "compaction": {
+    "auto": true,
+    "buffer": "15%",
+    "keep": {
+      "tokens": 12000
+    }
+  },
+  "warming": false
 }
