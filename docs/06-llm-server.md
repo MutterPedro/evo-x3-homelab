@@ -21,6 +21,7 @@ client ──► llama-swap :8080 ──► starts/stops one podman container pe
 | `qwen3.8-flash-next` | Qwen3.8 Flash-Next 125B-A6B, UD-IQ4_XS, vision, **MTP** | ~100 GB | ~25 tok/s plain, ~45–55 with MTP | Hardest questions, coding agents, documents, images |
 | `gpt-oss-120b` | OpenAI gpt-oss 120B (MXFP4) | ~68 GB | 35–55 tok/s | Reliable tool calling, reasoning. `:high` / `:low` variants set reasoning effort |
 | `qwen3.6-35b-a3b` | Qwen3.6 35B-A3B UD-Q4_K_XL, vision | ~26 GB | ~60 tok/s, fast prefill | Coding agents, quick edits |
+| `qwen4-35b-a3b` | Qwen4 35B-A3B UD-Q4_K_XL, vision, `:instruct` = no thinking | ~41 GB | not measured yet | Coding agents, long context (small KV cache) |
 | `gemma-4-26b-a4b` | Gemma 4 26B-A4B QAT, vision | ~18 GB | 50–100 tok/s | Family chat, Portuguese, photos/screenshots, summaries |
 | `qwen3-embedding-0.6b` | embeddings | ~2 GB | – | Open WebUI documents/knowledge (RAG) |
 | `whisper-large-v3-turbo` | speech-to-text | ~2 GB | real-time+ | Voice input |
